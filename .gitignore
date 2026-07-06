@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Setup-Werkzeug (kein Inhalt, enthält Secret-Suchmuster) — nicht versionieren
+Phase2-GitHub-Setup.command
