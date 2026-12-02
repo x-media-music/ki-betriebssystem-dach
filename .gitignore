@@ -1,5 +1,9 @@
 # macOS
 .DS_Store
 
-# Setup-Werkzeug (kein Inhalt, enthält Secret-Suchmuster) — nicht versionieren
-Phase2-GitHub-Setup.command
+# Setup-Werkzeuge (kein Inhalt, enthalten Secret-Suchmuster) — nicht versionieren
+Phase2-GitHub-*.command
+
+# --- Seit 02.12.2026 ---
+backups/
+*.bak-*

@@ -1,7 +1,11 @@
-# Cowork-Start-Snippet (Dach)
+# Cowork-Start-Snippet (Dach → Alfred)
+
+> ⚠️ **Hinweis (2026-07-16):** Die Dach-Rolle hat **Alfred** übernommen (siehe `CLAUDE.md`).
+> Dieses Snippet bleibt als historischer Einstieg erhalten. Führender Einstieg ist jetzt
+> Alfreds Wissensbasis: `~/Alfred-Wissensbasis/00_INDEX.md`.
 
 Diesen Text zu Session-Beginn in Cowork einfügen (oder in die Projekt-Instructions
-dieses Projekts übernehmen). Er zeigt aufs Dach statt direkt auf ein Gehirn.
+übernehmen). Er zeigt aufs Dach statt direkt auf ein Gehirn.
 
 ---
 
