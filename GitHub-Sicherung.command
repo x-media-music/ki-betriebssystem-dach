@@ -22,7 +22,7 @@ pruefe_geheimnisse() {
 import sys, re, base64, json
 treffer = 0
 muster = re.compile(r"(sk-ant-[A-Za-z0-9]|ghp_[A-Za-z0-9]{20}|xkeysib-[a-z0-9]|-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16})")
-for zeile in sys.stdin:
+for zeile in open(0, encoding="utf-8", errors="replace"):
     if not zeile.startswith("+") or zeile.startswith("+++"):
         continue
     if muster.search(zeile):
@@ -34,7 +34,7 @@ for zeile in sys.stdin:
                 treffer += 1
         except Exception:
             pass
-sys.exit(1 if treffer else 0)
+sys.exit(3 if treffer else 0)
 '
 }
 
@@ -47,10 +47,22 @@ for r in "${REPOS[@]}"; do
     rm -f .git/index.lock && BERICHT+="$r: alte Sperrdatei entfernt"$'\n'
   fi
 
+  # Verweise auf eingebettete Repos entfernen, die inzwischen ausgeschlossen sind
+  # (nur aus der Git-Liste — die Ordner selbst bleiben unberuehrt)
+  git ls-files -s | awk '$1=="160000"{print $4}' | while read -r p; do
+    git check-ignore -q --no-index "$p" && git rm --cached -q "$p"
+  done
+
   git add -A
-  if ! pruefe_geheimnisse; then
+  pruefe_geheimnisse; PRUEF=$?
+  if [ $PRUEF -ne 0 ]; then
     git reset -q
-    BERICHT+="$r: ABBRUCH - moeglicher Schluessel gefunden, nichts gesichert"$'\n'; FEHLER=1; continue
+    if [ $PRUEF -eq 3 ]; then
+      BERICHT+="$r: ABBRUCH - moeglicher Schluessel gefunden, nichts gesichert"$'\n'
+    else
+      BERICHT+="$r: ABBRUCH - Schluessel-Pruefung lief nicht durch, nichts gesichert"$'\n'
+    fi
+    FEHLER=1; continue
   fi
 
   if ! git diff --cached --quiet; then
