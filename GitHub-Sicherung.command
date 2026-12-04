@@ -5,6 +5,9 @@
 #  - loescht keine Arbeitsdateien, ueberschreibt nichts auf GitHub (kein --force)
 #  - bricht pro Ordner ab, wenn ein echter Schluessel auftauchen wuerde
 #  - meldet das Ergebnis IMMER per Mitteilung, auch bei Erfolg
+#  - seit 04.12.2026: holt VOR dem Speichern den GitHub-Stand (pull --rebase --autostash);
+#    bei Konflikt: rebase --abort, Meldung "ACHTUNG – Konflikt", weiter mit naechstem Ordner
+#  - seit 04.12.2026: nach vollem Erfolg Zeitstempel in logs/github_sicherung_letzter_erfolg.txt
 # Aufruf:  bash ~/Documents/Claude/Projects/_dach/GitHub-Sicherung.command
 # ═══════════════════════════════════════════════════════════════
 BASE="$HOME/Documents/Claude/Projects"
@@ -47,6 +50,26 @@ for r in "${REPOS[@]}"; do
     rm -f .git/index.lock && BERICHT+="$r: alte Sperrdatei entfernt"$'\n'
   fi
 
+  # NEU 04.12.2026: ZUERST den GitHub-Stand holen (Abgleich in beide Richtungen,
+  # z. B. MacBook <-> Mac mini). Eigene, noch nicht gesicherte Aenderungen werden
+  # dabei kurz beiseitegelegt (--autostash) und danach wieder eingesetzt.
+  if ! git pull -q --rebase --autostash 2>/tmp/github_sicherung_err.txt; then
+    if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+      # Konflikt: alles zuruecksetzen auf den Stand vor dem Abgleich, nichts verlieren
+      git rebase --abort >/dev/null 2>&1
+      BERICHT+="$r: ACHTUNG – Konflikt, bitte Claude fragen (nichts gesichert, nichts veraendert)"$'\n'
+    else
+      BERICHT+="$r: Abgleich mit GitHub fehlgeschlagen - $(head -1 /tmp/github_sicherung_err.txt)"$'\n'
+    fi
+    FEHLER=1; continue
+  fi
+  # Sonderfall: Abgleich ok, aber die beiseitegelegten Aenderungen passen nicht
+  # wieder hinein. Git hat sie sicher im Stash aufbewahrt -> nicht weiter anfassen.
+  if [ -n "$(git diff --name-only --diff-filter=U)" ] || grep -qi "autostash resulted in conflicts" /tmp/github_sicherung_err.txt; then
+    BERICHT+="$r: ACHTUNG – Konflikt, bitte Claude fragen (eigene Aenderungen liegen im Git-Stash)"$'\n'
+    FEHLER=1; continue
+  fi
+
   # Verweise auf eingebettete Repos entfernen, die inzwischen ausgeschlossen sind
   # (nur aus der Git-Liste — die Ordner selbst bleiben unberuehrt)
   git ls-files -s | awk '$1=="160000"{print $4}' | while read -r p; do
@@ -85,6 +108,8 @@ echo "════════ Ergebnis ════════"
 printf "%s" "$BERICHT"
 echo "══════════════════════════"
 if [ $FEHLER -eq 0 ]; then
+  # NEU 04.12.2026: Zeitpunkt des letzten rundum erfolgreichen Laufs festhalten
+  date '+%Y-%m-%d %H:%M:%S' > "$BASE/business_hub_Dirk_STARTER/logs/github_sicherung_letzter_erfolg.txt"
   melde "Alles gesichert ($DATUM)"
 else
   melde "ACHTUNG: Sicherung unvollstaendig - Details im Terminal"
