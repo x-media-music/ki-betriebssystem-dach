@@ -76,6 +76,7 @@
 | Backups (CRM-Code, CRM-DB, MCP) | `x-media/backup-*.command` |
 | Auf dem Mac arbeiten (Shell, Dateien) | `device_bash` — **Löschen geht nicht**, `git push` auch nicht |
 | Geplante Aufgaben anlegen | MCP `claude-code-remote` (create_trigger) |
+| Mac mini = Dauer-Rechner (Jobs, Uhrzeiten, Notfall-Rückweg) | `_dach/MAC-MINI-STATUS.md` |
 
 ## Grenzen — das geht wirklich nicht
 
