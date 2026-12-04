@@ -16,14 +16,25 @@ Prüfen: `launchctl list | grep com.xmedia` · Einzeln testen: `launchctl kickst
 ## Was auf dem MacBook bleibt
 
 - **GitHub-Sicherung 19:00** — darf auf beiden Rechnern laufen (holt vorher den GitHub-Stand).
-- Kontakte-Abgleich + Ansicht-Aufräumen werden dort mit `_dach/MacBook-Routinen-abschalten.command`
-  abgeschaltet (Job-Dateien geparkt in `~/Library/LaunchAgents-abgeschaltet/`, nichts gelöscht).
+- Kontakte-Abgleich + Ansicht-Aufräumen sind dort **seit 04.12.2026 17:40 abgeschaltet**
+  (Job-Dateien geparkt in `~/Library/LaunchAgents-abgeschaltet/`, nichts gelöscht).
+- Weiter nur auf dem MacBook: `com.xmedia.crm-db-backup`, `com.xmedia.crm-git-backup`, `com.xmedia.setlistmaker.keepalive`.
+- MacBook-Repos am 04.12. auf GitHub-Stand gebracht (Backups: `business_hub/backups/macbook-vor-pull-20261204-174310/`);
+  neuerer Buchhaltungs-Zähler (`ingest_cursor.json` 709/141979) blieb erhalten.
+
+## Fernzugriff Mac mini → MacBook (SSH, seit 04.12.2026)
+
+- `ssh dirkwoehrle@Laptop-von-Dirk.local` (Schlüssel `~/.ssh/id_ed25519` des Mac mini, kein Passwort nötig).
+- MacBook: Entfernte Anmeldung AN, nur Benutzer „Dirk Wöhrle". **„Vollzugriff auf Festplatte für entfernte
+  Benutzer" AUS** → `~/Documents` per SSH gesperrt. Für Arbeiten in Dokumente kurz einschalten, danach wieder aus.
+- Ohne Festplattenzugriff geht: launchctl, `~/Library/LaunchAgents`, `~/Library/Application Support`.
 
 ## Notfall-Rückweg (Mac mini fällt aus)
 
 1. Falls der Mac mini noch läuft: dort `launchctl bootout gui/$(id -u)/com.xmedia.hub.kontakte`
    und `…/com.xmedia.hub.ansichtcleanup`.
 2. Auf dem MacBook: `bash ~/Documents/Claude/Projects/_dach/MacBook-Routinen-wieder-an.command`
+   (per SSH vom Mac mini nur mit eingeschaltetem „Vollzugriff auf Festplatte für entfernte Benutzer" — das Skript liest aus Dokumente)
 3. Geplante Claude-Aufgaben wieder auf das MacBook umstellen.
 
 ## Lokale MCP-Server (Claude-Desktop-App)
@@ -34,7 +45,7 @@ Prüfen: `launchctl list | grep com.xmedia` · Einzeln testen: `launchctl kickst
 | `macos-contacts` | ✅ verbunden (04.12. 16:53) · `~/macos-contacts-mcp` gebaut |
 | `brevo` | ✅ verbunden (04.12. 16:53) · eingetragen (Schlüssel aus MacBook-Konfiguration) |
 | `apple-calendar` | ✅ verbunden, Kalenderzugriff ok (04.12. 17:10) · `~/apple-calendar-mcp`, eigenes Python 3.12 über `uv` (`~/.local/bin/uv`), `mcp<2` fest, Datumsformat-Fix angewendet · Start getestet (17 Werkzeuge) |
-| Apple Notes · iMessage · pdf-viewer | **offen** — Erweiterungen im Claude-Verzeichnis, von Hand installieren |
+| Apple Notes · iMessage · pdf-viewer | ✅ verbunden (04.12. 17:31) · vom MacBook übernommen (`Claude Extensions/`, `extensions-installations.json`) · Notizen-Zugriff erlaubt, iCloud-Notizen laden |
 
 Config: `~/Library/Application Support/Claude/claude_desktop_config.json` · Node.js 26 unter `/usr/local/bin`.
 MacBook-Vorlage (mit Schlüsseln, nicht in Git): `…/Application Support/Claude/claude_desktop_config.MacBook-2026-12-04.json`
@@ -53,10 +64,5 @@ Freigabe nicht zu. Gelöst durch Neusignieren mit festem Namen:
 
 ## Noch offen
 
-- MacBook: `MacBook-Routinen-abschalten.command` ausführen (**vor 06:45**, sonst laufen die Jobs doppelt).
-- Erweiterungen Apple Notes (wichtig: „📥 Hub Inbox") / iMessage / pdf-viewer: in der Mac-mini-App nicht zu finden
-  (kein Menüpunkt „Erweiterungen", nur „Plugins"). **Plan:** am MacBook aus `~/Library/Application Support/Claude/`
-  per AirDrop schicken: Ordner „Claude Extensions", „Claude Extensions Settings", Datei `extensions-installations.json`
-  → Claude übernimmt sie im Terminal (Werte nicht anzeigen), App neu starten.
 - `~/Alfred-Wissensbasis/` fehlt auf dem Mac mini (Alfred-Übergaben gehen hier nicht).
 - Geplante Claude-Aufgaben auf den Mac mini umstellen (macht der Claude-Chat).

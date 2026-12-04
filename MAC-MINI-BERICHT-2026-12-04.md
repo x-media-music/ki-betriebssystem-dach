@@ -7,17 +7,24 @@
 
 | Erledigt ✅ | Offen ⏳ | Braucht Dirk 👤 |
 |---|---|---|
-| Bestandsaufnahme: Ordner vollständig, Zugangsdateien vorhanden, git 2.54 + python3 3.9.6 da | — | **Vor 06:45 am 05.12.:** am MacBook `MacBook-Routinen-abschalten.command` ausführen — bis dahin laufen 06:45/06:50 auf beiden Rechnern |
-| GitHub-Zugang (Git Credential Manager 2.7.1), `fetch` in allen 3 Repos ok | Erweiterungen Apple Notes, iMessage, pdf-viewer installieren | — |
+| Bestandsaufnahme: Ordner vollständig, Zugangsdateien vorhanden, git 2.54 + python3 3.9.6 da | — | — |
+| GitHub-Zugang (Git Credential Manager 2.7.1), `fetch` in allen 3 Repos ok | — | — |
 | `pull --ff-only` in allen 3 Repos glatt; hängengebliebener MacBook-Stand vom 03.12. jetzt auf GitHub | `~/Alfred-Wissensbasis/` fehlt auf dem Mac mini (Alfred-Übergaben gehen hier nicht) | — |
-| Sicherung in beide Richtungen (pull --rebase --autostash, Konflikt → abort + Meldung, Erfolgsdatei), bash -n ok, Testlauf: alle 3 gesichert | Geplante Claude-Aufgaben auf Mac mini umstellen (Claude-Chat) | Erweiterungen in der Claude-App installieren |
+| Sicherung in beide Richtungen (pull --rebase --autostash, Konflikt → abort + Meldung, Erfolgsdatei), bash -n ok, Testlauf: alle 3 gesichert | Geplante Claude-Aufgaben auf Mac mini umstellen (Claude-Chat) | — |
 | Jobs Mac mini: GitHub-Sicherung 19:00 · Kontakte 06:45 (1.378 Kontakte) · Ansicht-Aufräumen 06:50 — alle per kickstart getestet, Exit 0 | | |
 | **Fehler 78 gelöst:** Ursache = per AirDrop kopierte Protokolldateien (Merkmal `com.apple.macl`). Alte Protokolle → `logs/archiv/vom-MacBook-2026-12-04/` | | |
 | MacBook-Umschalt-Skripte (abschalten + Notfall-Rückweg), bash -n ok, nicht ausgeführt | | |
 | Node.js 26 + uv/Python 3.12 installiert; **alle 4 MCP-Server verbunden und in der App getestet**: `xmedia-crm`, `macos-contacts`, `brevo`, `apple-calendar` (Kalender- und Kontakte-Zugriff freigegeben) | | |
 | `MAC-MINI-STATUS.md` angelegt, 1 Zeile in `WERKZEUGE.md` | | |
+| Erweiterungen **Apple Notes, iMessage, pdf-viewer** vom MacBook übernommen, verbunden, Notizen-Zugriff erlaubt (iCloud-Notizen laden noch) | | |
+| **MacBook umgeschaltet (17:40):** Kontakte + Ansicht-Aufräumen aus und geparkt, GitHub-Sicherung bleibt an. Repos auf GitHub-Stand, neuerer Buchhaltungs-Zähler erhalten | | |
+| SSH Mac mini → MacBook eingerichtet (Schlüssel; Festplattenzugriff für Fernzugriff wieder AUS) | | |
 
-## Abschalt-Skript aufs MacBook bringen
+> **Hinweis für die Umstellung der geplanten Aufgaben:** Der Buchhaltungs-Check lief bis heute auf dem MacBook.
+> Sobald er auf dem Mac mini läuft, muss der Mac mini vorher den aktuellen `ingest_cursor.json` per Git haben
+> (kommt mit der Sicherung um 19:00). Auf dem MacBook weiter aktiv: `crm-db-backup`, `crm-git-backup`, `setlistmaker.keepalive`.
+
+## Abschalt-Skript aufs MacBook bringen (✅ am 04.12. per SSH erledigt — nur noch zur Info)
 
 Nach der Sicherung heute um 19:00 am MacBook im Terminal:
 
